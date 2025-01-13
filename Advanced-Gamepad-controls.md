@@ -120,3 +120,48 @@ Also to prevent double call for ThemeOptions_GamepadAdd you also need to disable
 </ContentControl>
 ```
 
+### Multiple binding collection swappable by Data trigger.
+
+Second option to create 'Chords' is using Input binding collections.
+To do it:
+1. Define collections as resources of ContentControl Style
+2. Define DataTrigger and Set Tags to desired collection on Trigger:
+
+```xml
+<ContentControl x:Name="ThemeOptions_GamepadAdd">
+    <ContentControl.Style>
+        <Style TargetType="ContentControl">
+        <Style.Resources>
+            <InputBindingCollection x:Key="PrimaryBindings">
+                <pin:GameControllerInputBinding
+                    Button="Start"
+                    Command="{Binding Data.GameControllerAltCommand, Source={StaticResource THEMEOPTIONS_Commands}}"
+                    CommandParameter="{Binding Data.OpenMainMenuCommand, Source={StaticResource MAIN_Commands}}" />
+                <pin:GameControllerInputBinding
+                    Button="Back"
+                    Command="{x:Null}"
+                />
+            </InputBindingCollection>
+            <InputBindingCollection x:Key="SecondaryBindings">
+                <pin:GameControllerInputBinding
+                    Button="Start"
+                    Command="{Binding Data.Toggle, Source={StaticResource THEMEOPTIONS_Commands}}"
+                    CommandParameter="ToggleViewButton"
+                />
+                <pin:GameControllerInputBinding
+                    Button="Back"
+                    Command="{x:Null}"
+                />
+            </InputBindingCollection>
+        </Style.Resources>
+            <Setter Property="Tag" Value="{StaticResource PrimaryBindings}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{PluginSettings Plugin=ThemeOptions, Path=GamepadState[Back]}" Value="True">
+                    <Setter Property="Tag" Value="{StaticResource SecondaryBindings}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </ContentControl.Style>
+</ContentControl>
+```
+
