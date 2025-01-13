@@ -30,3 +30,93 @@ Warning: Usage of commands require to use Binding Proxy (from Playnite namespace
 <Grid.InputBindings>
 
 ```
+
+## Content.GameControllerAltCommand
+
+Command may be used to define Gamepad binding only act on short button press (on KeyUp event).
+This is mandatory requirement if you would like to assign alternative binding using some button as modifier (button holding), but keep some action on short press.
+
+CommandParameter may be either IComand action to be called if you don't need any parameter otherwise you may wrap command into Button object and specify both Command and CommandParameter:
+
+```xml
+<Grid.Resources>
+    <p:BindingProxy x:Key="THEMEOPTIONS_Commands" Data="{Binding Content, ElementName=ThemeOptions_Command}" />
+</Grid.Resources>
+<Grid.InputBindings>
+    <pin:GameControllerInputBinding
+        Button="Back"
+        Command="{Binding Data.GameControllerAltCommand, Source={StaticResource THEMEOPTIONS_Commands}}"
+        CommandParameter="{Binding Data.TouchTag, Source={StaticResource THEMEOPTIONS_Commands}}" />
+    </pin:GameControllerInputBinding>
+<Grid.InputBindings>
+```
+
+or
+
+```xml
+<Grid.Resources>
+    <p:BindingProxy x:Key="THEMEOPTIONS_Commands" Data="{Binding Content, ElementName=ThemeOptions_Command}" />
+</Grid.Resources>
+<Grid.InputBindings>
+    <pin:GameControllerInputBinding
+        Button="Back"
+        Command="{Binding Content.GameControllerAltCommand, ElementName=ThemeOptions_Command}">
+        <pin:GameControllerInputBinding.CommandParameter>
+            <Button
+                Command="{Binding Data.TouchTag, Source={StaticResource THEMEOPTIONS_Commands}}"
+                CommandParameter="FILTER_Show"/>
+        </pin:GameControllerInputBinding.CommandParameter>
+    </pin:GameControllerInputBinding>
+<Grid.InputBindings>
+```
+
+## Current Gamepad state information
+
+ThemeOptions plugin proxify current gamepad state using PluginSettins under GamepadState indexed option.
+It is contain boolean value indicating is specified button is pressed or not:
+
+```xml
+Tag="{PluginSettings Plugin=ThemeOptions, Path=GamepadState[Back]}">
+```
+
+## Alternative gamepad mapping
+Theme options implement 2 controls ThemeOptions_GamepadAdd and ThemeOptions_GamepadAlt to specify and redifine controller bindings.
+Diffirence is that ThemeOptions_GamepadAdd call default procesing if Control itself does not had scpecific bind, GamepadAlt dont.
+
+By default binding is disabled. You had to specify Tag={True} if you would like to activate it.
+
+It can be used to define 'Ghord' bindings like 'Back + Y' to specify some additional command.
+
+To implement it you had decide which button you like to use as trigger. Let it be 'Back' (main menu button).
+First stage will be define original behavior on short press (and disable it on hold) using GameControllerAltCommand.
+```xml
+<Grid.InputBindings>
+    <pin:GameControllerInputBinding
+        Button="Back"
+        Command="{Binding Content.GameControllerAltCommand, ElementName=ThemeOptions_Command}"
+        CommandParameter="{Binding Data.OpenMainMenuCommand, Source={StaticResource MAIN_Commands}}">
+    </pin:GameControllerInputBinding>
+</Grid.InputBindings>
+```
+
+Then you need to create ContentControl to hold alt binding, and activate it in case if 'Back' button is pressed.
+Also to prevent double call for ThemeOptions_GamepadAdd you also need to disable command on trigger button.
+
+```xml
+<ContentControl
+    x:Name="ThemeOptions_GamepadAdd"
+    Tag="{PluginSettings Plugin=ThemeOptions, Path=GamepadState[Back]}">
+    <ContentControl.InputBindings>
+        <pin:GameControllerInputBinding
+            Button="Y"
+            Command="{Binding Data.Toggle, Source={StaticResource THEMEOPTIONS_Commands}}"
+            CommandParameter="ToggleViewButton"
+        />
+        <pin:GameControllerInputBinding
+            Button="Back"
+            Command="{x:Null}"
+        />
+    </ContentControl.InputBindings>
+</ContentControl>
+```
+
