@@ -110,12 +110,20 @@ Here the list of buttons name:
 - RightStickDown
 
 ## Alternative gamepad mapping
-Theme options implement 2 controls ThemeOptions_GamepadAdd and ThemeOptions_GamepadAlt to specify and redifine controller bindings.
-Diffirence is that ThemeOptions_GamepadAdd call default procesing if Control itself does not had scpecific bind, GamepadAlt dont.
+Theme options implement 4 controls:
+- ThemeOptions_GamepadAdd 
+- ThemeOptions_GamepadAlt 
+- ThemeOptions_GamepadAddGlobal 
+- ThemeOptions_GamepadAltGlobal 
 
-By default binding is disabled. You had to specify Tag={True} if you would like to activate it.
+to specify and redefine controller bindings.
 
-It can be used to define 'Ghord' bindings like 'Back + Y' to specify some additional command.
+Difference is that 'Add' series call default processing if Control itself does not have specific bind, 'Alt' don't.
+'Global' series does not check is owner window has focus within or not (you should define your logic in trigger, otherwise redefinition may have side effects).
+
+By default binding is disabled. You had to specify Tag={True} or Tag={StaticResource someInputBindingCollectionName} if you would like to activate it.
+
+It can be used to define 'Chord' bindings like 'Back + Y' to specify some additional command.
 
 To implement it you had decide which button you like to use as trigger. Let it be 'Back' (main menu button).
 First stage will be define original behavior on short press (and disable it on hold) using GameControllerAltCommand.
