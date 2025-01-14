@@ -78,6 +78,36 @@ It is contain boolean value indicating is specified button is pressed or not:
 ```xml
 Tag="{PluginSettings Plugin=ThemeOptions, Path=GamepadState.Back}">
 ```
+The 'Back' here is one of gamepad buttons name.
+
+Here the list of buttons name:
+
+
+- Start (Menu on XBox terms),
+- Back (View in XBox terms),
+- LeftStick,
+- RightStick,
+- LeftShoulder,
+- RightShoulder,
+- Guide,
+- A,
+- B,
+- X,
+- Y,
+- DPadLeft,
+- DPadRight,
+- DPadUp,
+- DPadDown,
+- TriggerLeft,
+- TriggerRight,
+- LeftStickLeft,
+- LeftStickRight,
+- LeftStickUp,
+- LeftStickDown,
+- RightStickLeft,
+- RightStickRight,
+- RightStickUp,
+- RightStickDown
 
 ## Alternative gamepad mapping
 Theme options implement 2 controls ThemeOptions_GamepadAdd and ThemeOptions_GamepadAlt to specify and redifine controller bindings.
