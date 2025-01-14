@@ -72,11 +72,11 @@ or
 
 ## Current Gamepad state information
 
-ThemeOptions plugin proxify current gamepad state using PluginSettins under GamepadState indexed option.
+ThemeOptions plugin proxify current gamepad state using PluginSettings under GamepadState object.
 It is contain boolean value indicating is specified button is pressed or not:
 
 ```xml
-Tag="{PluginSettings Plugin=ThemeOptions, Path=GamepadState[Back]}">
+Tag="{PluginSettings Plugin=ThemeOptions, Path=GamepadState.Back}">
 ```
 
 ## Alternative gamepad mapping
@@ -105,7 +105,7 @@ Also to prevent double call for ThemeOptions_GamepadAdd you also need to disable
 ```xml
 <ContentControl
     x:Name="ThemeOptions_GamepadAdd"
-    Tag="{PluginSettings Plugin=ThemeOptions, Path=GamepadState[Back]}">
+    Tag="{PluginSettings Plugin=ThemeOptions, Path=GamepadState.Back}">
     <ContentControl.InputBindings>
         <pin:GameControllerInputBinding
             Button="Y"
@@ -156,7 +156,7 @@ To do it:
         </Style.Resources>
             <Setter Property="Tag" Value="{StaticResource PrimaryBindings}" />
             <Style.Triggers>
-                <DataTrigger Binding="{PluginSettings Plugin=ThemeOptions, Path=GamepadState[Back]}" Value="True">
+                <DataTrigger Binding="{PluginSettings Plugin=ThemeOptions, Path=GamepadState.Back}" Value="True">
                     <Setter Property="Tag" Value="{StaticResource SecondaryBindings}" />
                 </DataTrigger>
             </Style.Triggers>
