@@ -119,7 +119,9 @@ Theme options implement 4 controls:
 to specify and redefine controller bindings.
 
 Difference is that 'Add' series call default processing if Control itself does not have specific bind, 'Alt' don't.
-'Global' series does not check is owner window has focus within or not (you should define your logic in trigger, otherwise redefinition may have side effects).
+
+'Global' series does not check is owner window has focus within or not (you should define your logic in trigger, otherwise redefinition may have side effects). Otherwise, control will be deactivated if host window lost focus. And activated if Tag specified and Keyboard somewhere within its owner window.
+For example if 'Main menu' is opened - The Main control deactivated and control will be also. 
 
 By default binding is disabled. You had to specify Tag={True} or Tag={StaticResource someInputBindingCollectionName} if you would like to activate it.
 
