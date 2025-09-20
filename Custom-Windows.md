@@ -1,3 +1,4 @@
+## Opening Custom Windows
 To open a custom window using ThemeOptions you must first create a Style for a ContentControl with the window's template defined:
 
 ```xml
