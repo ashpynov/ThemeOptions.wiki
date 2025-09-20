@@ -1,4 +1,4 @@
-## Opening Custom Windows
+# Opening Custom Windows
 To open a custom window using ThemeOptions you must first create a Style for a ContentControl with the window's template defined:
 
 ```xml
@@ -38,15 +38,15 @@ Then to open this template as a window you can bind to the `Command` attribute o
 </ButtonEx>
 ```
 
-### Closing Windows
+# Closing Windows
 
 To close any custom window, press <kbd>Esc</kbd> on the keyboard or the <kbd>B</kbd> (or platform-equivalent) button on a controller. Movement and item selection within a window is the same.
 
-### Opening another window from within a window
+# Opening another window from within a window
 
 When a new window is opened, the old window is automatically closed so pressing <kbd>Esc</kbd>/<kbd>B</kbd> will always close the current window entirely.
 
-### Window Positioning
+# Window Positioning
 
 The window's XAML looks like this: A 16:9 blank screen where the content is positioned inside a single Grid. Using alignment and sizing attributes, you can position and size your window to anchor to a particular side of the screen (or center) as well as size it.
 
